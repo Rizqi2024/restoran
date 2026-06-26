@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "restoran",
-    "slug": "restoran",
+    "name": "restoQi",
+    "slug": "restoqi",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "restoran",
+    "scheme": "restoqi",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
