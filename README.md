@@ -1,50 +1,100 @@
-# Welcome to your Expo app 👋
+# restoQi (Restoran App)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+restoQi adalah aplikasi mobile untuk mengelola restoran, termasuk **menu**, **pesanan/pemesanan**, dan **laporan**. Dibangun menggunakan **Expo + React Native + Expo Router** dan terhubung ke **Firebase (Firestore)**.
 
-## Get started
+> Catatan: Project ini menggunakan struktur `app/` (Expo Router) dan logika bisnis di `src/features/`.
 
-1. Install dependencies
+## Fitur
 
-   ```bash
-   npm install
-   ```
+- **Dashboard**: ringkasan informasi restoran
+- **Menu**: lihat & kelola daftar menu (termasuk sinkronisasi foto/unsplash jika diaktifkan di UI)
+- **Pemesanan**: input/kelola pesanan dan detail item
+- **Laporan**: rekap pesanan berdasarkan rentang waktu
 
-2. Start the app
+## Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+- **Expo**
+- **React Native**
+- **Expo Router**
+- **Firebase** (Firestore)
 
-In the output, you'll find options to open the app in a
+## Prasyarat
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Node.js (disarankan LTS)
+- Akun Firebase + Firestore
+- Android/iOS toolchain (untuk build native). Untuk mulai cepat bisa pakai **Expo Go** atau menjalankan web.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Setup Lokal
 
-## Get a fresh project
+1. Install dependency
 
-When you're ready, run:
+```bash
+npm install
+```
 
+2. Jalankan project
+
+- Web
+```bash
+npm run web
+```
+
+- Android
+```bash
+npm run android
+```
+
+- iOS
+```bash
+npm run ios
+```
+
+Alternatif:
+```bash
+npx expo start
+```
+
+## Konfigurasi Firebase
+
+Firebase diinisialisasi di file:
+
+- `config/firebase.ts`
+
+File tersebut menggunakan `initializeApp` lalu mengekspor `db` sebagai instance Firestore.
+
+### Rekomendasi keamanan
+Jika Anda ingin rilis publik, sebaiknya pindahkan konfigurasi sensitif ke environment variables (mis. `.env`) dan pastikan `.env` tidak di-commit (file `.gitignore` sudah mengabaikan `.env`).
+
+## Struktur Folder (ringkas)
+
+- `app/` : routing layar (Expo Router)
+- `src/features/` : komponen & screen per modul
+  - `dashboard/`
+  - `menu/`
+  - `orders/`
+  - `laporan/`
+- `services/` : service untuk akses data (mis. `restaurantService.ts`)
+- `types/` : type model aplikasi
+
+## Perintah Penting
+
+- Reset template project (khusus setup awal)
 ```bash
 npm run reset-project
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- Lint
+```bash
+npm run lint
+```
 
-## Learn more
+## Cara Menjalankan (ringkas)
 
-To learn more about developing your project with Expo, look at the following resources:
+1) `npm install`
+2) `npm run android` (atau `npm run ios` / `npm run web`)
+3) Scan QR dari terminal Expo untuk membuka aplikasi
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+Jika Anda butuh panduan konfigurasi Firebase sesuai project Anda, edit `config/firebase.ts` sesuai kredensial Firestore Anda (dan pastikan aturan keamanan sesuai kebutuhan). 
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
